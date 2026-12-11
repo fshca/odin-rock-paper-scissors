@@ -6,7 +6,11 @@ function getRandomInt(max) {
 }
 
 function getHumanChoice() {
+<<<<<<< HEAD
     let human_choice = prompt("Write your choice: rock, paper or sicssors");
+=======
+    let human_choice = prompt("Write your chose: rock, paper or sicssors");
+>>>>>>> 85cc83516f112362da8e67a0c43cf62b1dddefcf
     
     // Make human_choice case-insensitive so that players can input "rock", "ROCK", "RocK", or other variations.
     return human_choice.toLowerCase();
