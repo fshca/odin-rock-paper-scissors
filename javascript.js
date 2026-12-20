@@ -2,18 +2,55 @@ const ROCK = "rock";
 const PAPER = "paper";
 const SCISSORS = "scissors";
 
+// INTERFACE
+
+const buttonRock = document.querySelector(".buttonRock");
+const buttonPaper = document.querySelector(".buttonPaper");
+const buttonScissors = document.querySelector(".buttonScissors");
+const divGameLog = document.querySelector(".game-log");
+
+function buttonRockEventListener() {
+    playGame(ROCK);
+}
+
+function buttonPaperEventListener() {
+    playGame(PAPER);
+}
+
+function buttonScissorsEventListener() {
+    playGame(SCISSORS);
+}
+
+function addTextToGameLog(text) {
+    let textNode = document.createTextNode(text);
+    let paragraph = document.createElement("p");
+
+    paragraph.appendChild(textNode);
+    divGameLog.appendChild(paragraph);
+}
+
+function cleanGameLog() {
+    let childs = divGameLog.querySelectorAll("p");
+
+    for(child of childs) {
+        divGameLog.removeChild(child);
+    }
+}
+
+buttonRock.addEventListener("click", buttonRockEventListener);
+buttonPaper.addEventListener("click", buttonPaperEventListener);
+buttonScissors.addEventListener("click", buttonScissorsEventListener);
+
+// GAME LOGIC
+
+const MAX_ROUNDS = 5;
+
 let human_score = 0;
 let computer_score = 0;
+let rounds_number = 1;
 
 function getRandomInt(max) {
     return Math.floor(Math.random() * max);
-}
-
-function getHumanChoice() {
-    let human_choice = prompt("Write your choice: rock, paper or sicssors");
-    
-    // Make human_choice case-insensitive so that players can input "rock", "ROCK", "RocK", or other variations.
-    return human_choice.toLowerCase();
 }
 
 function getComputerChoice() {
@@ -29,19 +66,12 @@ function getComputerChoice() {
     return SCISSORS;
 }
 
-function printScore() {
-    console.log("Your Score: " + human_score + " Computer Score: " + computer_score);
-}
-
 function playRound(human_choice, computer_choice) {
-    let result = "You: " + human_choice + " Computer: " + computer_choice;
-
-    console.log(result);
+    addTextToGameLog("You: " + human_choice + ". Computer: " + computer_choice + ".");
 
     if(human_choice === computer_choice) {
-        console.log("No round winner!");
-    }
-    
+        addTextToGameLog("No round winner!");
+    }   
     else {
         let human_wins = 
             human_choice === ROCK && computer_choice === SCISSORS ||
@@ -49,39 +79,41 @@ function playRound(human_choice, computer_choice) {
             human_choice === SCISSORS && computer_choice === PAPER;
 
         if(human_wins){
-            console.log("You win the round!");
+            addTextToGameLog("You win the round!");
             human_score++;
         }
         else {
-            console.log("You lose the round!");
+            addTextToGameLog("You lose the round!");
             computer_score++;
         }
     }
 
-    printScore();
+    addTextToGameLog("Your Score: " + human_score + ". Computer Score: " + computer_score + ".");
 }
 
-function playGame() {
-    const NUM_ROUNDS = 5;
-
-    // Play NUM_ROUNDS rounds and decide a winner
-    for(let i=0; i<NUM_ROUNDS; i++) {
-        console.log("Round: " + (i+1))
-        playRound(getHumanChoice(), getComputerChoice());
+function playGame(human_choice) {
+    if(rounds_number === 1) {
+        cleanGameLog();
     }
 
-    if(human_score === computer_score) {
-        console.log("No game winner!");
-    }
-    else if(human_score > computer_score) {
-        console.log("You win the game!");
+    playRound(human_choice, getComputerChoice());
+
+    if(rounds_number < MAX_ROUNDS) {
+        rounds_number++;
     }
     else {
-        console.log("You lose the game!");
+        if(human_score === computer_score) {
+            addTextToGameLog("No game winner!");
+        }
+        else if(human_score > computer_score) {
+            addTextToGameLog("You win the game!");
+        }
+        else {
+            addTextToGameLog("You lose the game!");
+        }
+
+        human_score = 0;
+        computer_score = 0;
+        rounds_number = 1;
     }
-
-    human_score = 0;
-    computer_score = 0;
 }
-
-playGame();
