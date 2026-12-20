@@ -1,3 +1,7 @@
+const ROCK = "rock";
+const PAPER = "paper";
+const SCISSORS = "scissors";
+
 let human_score = 0;
 let computer_score = 0;
 
@@ -17,12 +21,12 @@ function getComputerChoice() {
     let computer_choice = getRandomInt(3);
     
     if(computer_choice === 0) {
-        return "rock";
+        return ROCK;
     }
     if(computer_choice === 1) {
-        return "paper";
+        return PAPER;
     }
-    return "scissors"
+    return SCISSORS;
 }
 
 function printScore() {
@@ -37,13 +41,21 @@ function playRound(human_choice, computer_choice) {
     if(human_choice === computer_choice) {
         console.log("No round winner!");
     }
-    else if(human_choice < computer_choice){
-        console.log("You win the round!");
-        human_score++;
-    }
+    
     else {
-        console.log("You lose the round!");
-        computer_score++;
+        let human_wins = 
+            human_choice === ROCK && computer_choice === SCISSORS ||
+            human_choice === PAPER && computer_choice === ROCK ||
+            human_choice === SCISSORS && computer_choice === PAPER;
+
+        if(human_wins){
+            console.log("You win the round!");
+            human_score++;
+        }
+        else {
+            console.log("You lose the round!");
+            computer_score++;
+        }
     }
 
     printScore();
